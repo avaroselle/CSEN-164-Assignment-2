@@ -1,0 +1,16 @@
+<% content_for :title, "New order" %>
+
+<h1 style="padding: 1rem">New Order</h1>
+
+<hr>
+
+<%= render "form", order: @order %>
+
+<br>
+
+<% if current_user&.admin? %>
+  <div>
+    <%= link_to "Back to orders", orders_path %>
+  </div>
+<% end %>
+

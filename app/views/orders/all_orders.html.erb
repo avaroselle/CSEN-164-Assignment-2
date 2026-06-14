@@ -1,0 +1,8 @@
+<h1>All Orders</h1>
+
+<% @orders.each do |order| %>
+  <p>
+    Order #<%= order.id %>
+    User: <%= order.user.email %>
+  </p>
+<% end %>

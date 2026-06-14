@@ -1,0 +1,39 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @product %>
+
+<%= form_with url: cartitems_path, method: :post do %>
+  <%= hidden_field_tag :product_id, @product.id %>
+
+  <h3>Size</h3>
+
+  <div class="size-grid">
+    <% @product.sizes.to_s.split(",").each do |size| %>
+      <label class="size-button">
+        <%= radio_button_tag :size, size.strip, false %>
+        <span><%= size.strip %></span>
+      </label>
+    <% end %>
+  </div>
+
+  </br>
+
+  <div id="buttons">
+    <% if logged_in? %>
+      <%= submit_tag "Add to Cart", class: "button" %>
+    <% end %>
+<% end %>
+
+    <% if logged_in? %>
+      <%= button_to "Add to Favorites", favorites_path(product_id: @product.id), method: :post, class: "button" %>
+    <% end %>
+
+    <%= button_to "Back to Product Catalog", shopper_path, method: :get, class: "button" %>
+  </div>
+
+<% if current_user&.admin? %>
+  <br>
+  <%= link_to "Edit Product", edit_product_path(@product) %>
+  <%= link_to "Delete Product", @product, method: :delete %>
+<% end %>
+

@@ -1,0 +1,36 @@
+<div id="<%= dom_id order %>">
+  <div>
+    <strong>Name:</strong>
+    <%= order.name %>
+  </div>
+  </br>
+  <div>
+    <strong>Address:</strong>
+    <%= order.address %>
+  </div>
+  </br>
+  <div>
+    <strong>Email:</strong>
+    <%= order.email %>
+  </div>
+  </br>
+  <div>
+    <strong>Paytype:</strong>
+    <%= order.paytype %>
+  </div>
+  </br>
+  <hr>
+  <h3>Items Ordered:</h3>
+  <ul style="margin-bottom: 0">
+    <% order.cartitems.each do |item| %>
+    <li>
+      <%= item.product.name %> - Size: <%= item.size %> - Quantity: <%= item.quantity %> - <%= number_to_currency(item.product.price) %>
+    </li>
+    <% end %>
+  </ul>
+  </br>
+  <div>
+    <strong>Total Price:</strong>
+    <%= number_to_currency(order.total_price) %>
+  </div>
+</div>

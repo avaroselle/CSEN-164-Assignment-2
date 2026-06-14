@@ -1,0 +1,19 @@
+<div class="catalog-nav">
+  <h1>Product Catalog</h1>
+
+  <%= form_with url: shopper_path, method: :get do %>
+    <%= text_field_tag :search, params[:search], placeholder: "Search sneakers" %>
+    <%= submit_tag "Search" %>
+  <% end %>
+</div>
+
+<div class="products-container">
+  <% @products.each do |product| %>
+    <div class="product-card">
+      <%= link_to product_path(product) do %>
+        <%= image_tag(product.image, class: "product-image") %>
+      <% end %>
+      <p class="product-name"><%= product.name %></p>
+    </div>
+  <% end %>
+</div>

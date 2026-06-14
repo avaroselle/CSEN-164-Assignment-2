@@ -1,0 +1,21 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Favorites" %>
+
+<h1 style="padding-left: 1rem; padding-bottom: 1rem">My Favorites</h1>
+
+<hr>
+
+<div class="fav-container">
+  <% @favorites.each do |favorite| %>
+    <div class="product-card">
+      <%= link_to product_path(favorite.product) do %>
+        <%= image_tag(favorite.product.image, class: "product-image") %>
+      <% end %>
+      <div class="bottom">
+        <p><%= favorite.product.name %></p>
+        <%= button_to "Remove", favorite_path(favorite), method: :delete %>
+      </div>
+    </div>
+  <% end %>
+</div>

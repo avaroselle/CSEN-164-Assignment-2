@@ -1,0 +1,26 @@
+<h1 style="padding: 1rem">My Orders</h1>
+
+<hr>
+
+<% @orders.each do |order| %>
+  <div class="order-card" style="padding: 1rem">
+    <h2>Order from <%= order.created_at.strftime("%m/%d/%Y") %></h2>
+
+    <p><strong>Name:</strong> <%= order.name %></p>
+    <p><strong>Email:</strong> <%= order.email %></p>
+    <p><strong>Address:</strong> <%= order.address %></p>
+    <p><strong>Payment:</strong> <%= order.paytype %></p>
+
+    <h3>Items Ordered:</h3>
+
+    <ul>
+      <% order.cartitems.each do |item| %>
+        <li>
+          <%= item.product.name %> - Size: <%= item.size %> - Quantity: <%= item.quantity %> - <%= number_to_currency(item.product.price) %>
+        </li>
+      <% end %>
+    </ul>
+    <p><strong>Total Price:</strong> <%= number_to_currency(order.total_price) %></p>
+  </div>
+  <hr>
+<% end %>
