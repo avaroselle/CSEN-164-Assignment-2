@@ -4,8 +4,6 @@
 
 KID is a Ruby on Rails e-commerce web application that allows users to browse and purchase collectible sneakers available in kids' sizes. Users can create accounts, manage a shopping cart, save favorite products, place orders, and view previous purchases. Administrators have additional privileges to manage products, users, and orders.
 
----
-
 ## Main Features
 
 ### Customer Features
@@ -27,8 +25,6 @@ KID is a Ruby on Rails e-commerce web application that allows users to browse an
 * Create products
 * Edit products
 * Delete products
-
----
 
 ## Models and Associations
 
@@ -65,8 +61,6 @@ KID is a Ruby on Rails e-commerce web application that allows users to browse an
 * belongs_to :user
 * belongs_to :product
 
----
-
 ## How to Run the Application
 
 Clone the repository:
@@ -86,8 +80,6 @@ rails server (add -b 0.0.0.0 if accessing through EC2 instance)
 
 Open a browser and visit:
 http://localhost:3000 (or the public IP:3000)
-
----
 
 ## Sample Accounts
 
@@ -115,8 +107,6 @@ youremail@scu.edu
 Password:
 spr1ng
 
----
-
 ## Seed Data Included
 
 The seed file creates:
@@ -128,8 +118,6 @@ The seed file creates:
 * Sample order history
 * Sample cart items
 
----
-
 ## Known Limitations
 
 * Inventory quantities are not tracked
@@ -138,8 +126,6 @@ The seed file creates:
 * Payments are simulated and not connected to a real payment processor
 * Size availability is not dynamically updated
 
----
-
 ## GitHub Repository
 
 https://github.com/avaroselle/CSEN-164-Assignment-2
@@ -147,8 +133,6 @@ https://github.com/avaroselle/CSEN-164-Assignment-2
 ## Deployment Link
 
 http://3.19.63.56:3000
-
----
 
 ## Author
 
